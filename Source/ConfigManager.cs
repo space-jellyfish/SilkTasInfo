@@ -38,6 +38,7 @@ EndingSplit = EndingSplit
 PauseOnFileSelect = true
 DisableFFDuringLoads = false
 SelfDamage = false
+InfiniteSilk = false
 
 # 碰撞箱颜色 ARGB 格式，注释或删除则不显示该类 hitbox
 KnightHitbox = 0xFF00FF00
@@ -95,6 +96,7 @@ DisableCameraShake = false
         public static float StartingGameTime => GetSettingValue<float>(nameof(StartingGameTime));
         public static bool DisableFFDuringLoads => GetSettingValue(nameof(DisableFFDuringLoads), false);
         public static bool SelfDamage => GetSettingValue(nameof(SelfDamage), false);
+        public static bool InfiniteSilk => GetSettingValue(nameof(InfiniteSilk), false);
 
         public static string GetHitboxColorValue(HitboxInfo.HitboxType hitboxType) {
             return GetSettingValue($"{hitboxType}Hitbox", string.Empty);

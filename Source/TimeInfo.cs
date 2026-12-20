@@ -62,6 +62,10 @@ namespace Assembly_CSharp.TasInfo.mm.Source {
             if (ConfigManager.SelfDamage) {
                 gameManager.hero_ctrl?.DamageSelf(1);
             }
+            if (ConfigManager.InfiniteSilk) {
+                PlayerData.instance.silk = PlayerData.instance.silkMax;
+                HeroController.instance.AddSilk(1, false);
+            }
 
             //TODO: Determine end logic based on autosplitter
             bool sceneLoadActivationAllowed = false;
