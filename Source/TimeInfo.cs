@@ -59,14 +59,6 @@ namespace Assembly_CSharp.TasInfo.mm.Source {
             PlayerData playerData = gameManager.playerData;
             bool isMaggoted = gameManager.hero_ctrl?.cState?.isMaggoted ?? false;
 
-            if (ConfigManager.SelfDamage) {
-                gameManager.hero_ctrl?.DamageSelf(1);
-            }
-            if (ConfigManager.InfiniteSilk) {
-                PlayerData.instance.silk = PlayerData.instance.silkMax;
-                HeroController.instance.AddSilk(1, false);
-            }
-
             //TODO: Determine end logic based on autosplitter
             bool sceneLoadActivationAllowed = false;
             object sceneLoad = SceneLoadFieldInfo?.GetValue(gameManager);
@@ -81,7 +73,7 @@ namespace Assembly_CSharp.TasInfo.mm.Source {
                 }
             }
             
-            if (!timeStart && (ConfigManager.StartTimer
+            if (!timeStart && (UnityEngine.Input.GetKeyDown(KeyCode.Alpha9)
                 || (ConfigManager.StartingSplit == "StartNewGame" && nextScene == "Tut_01" && sceneLoadActivationAllowed)
                 || (ConfigManager.StartingSplit == "Act1Start" && currentScene == "Tut_01" && !playerData.disablePause && gameState == GameState.PLAYING))
             ) {
@@ -142,7 +134,7 @@ namespace Assembly_CSharp.TasInfo.mm.Source {
                 MainMenuState menuState = gameManager.ui?.menuState ?? MainMenuState.MAIN_MENU;
                 bool sceneLoadNull = SceneLoadFieldInfo?.GetValue(gameManager) == null;
 
-                timePaused = ConfigManager.PauseTimer
+                timePaused = UnityEngine.Input.GetKeyDown(KeyCode.Alpha0)
                     || lookForTeleporting
                     || ((gameState == GameState.PLAYING || gameState == GameState.ENTERING_LEVEL) && uiState != UIState.PLAYING)
                     || (gameState != GameState.PLAYING && gameState != GameState.CUTSCENE && uiState != UIState.CUTSCENE && !acceptingInput && !mmsRoomDupe)

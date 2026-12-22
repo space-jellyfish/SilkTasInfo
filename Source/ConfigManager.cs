@@ -31,13 +31,10 @@ ShowOtherHitbox = false
 PositionPrecision = 5
 VelocityPrecision = 3
 StartingGameTime = 0
-PauseTimer = false
-StartTimer = false
 StartingSplit = Act1Start
 EndingSplit = EndingSplit
 PauseOnFileSelect = true
 DisableFFDuringLoads = false
-SelfDamage = false
 InfiniteSilk = false
 
 # 碰撞箱颜色 ARGB 格式，注释或删除则不显示该类 hitbox
@@ -84,8 +81,6 @@ DisableCameraShake = false
         public static bool ShowGroundedTime => Enabled && GetSettingValue<bool>(nameof(ShowGroundedTime)) && !ShowTimeOnly;
         public static int PositionPrecision => GetSettingValue(nameof(PositionPrecision), 5);
         public static int VelocityPrecision => GetSettingValue(nameof(VelocityPrecision), 3);
-        public static bool PauseTimer => GetSettingValue(nameof(PauseTimer), false);
-        public static bool StartTimer => GetSettingValue<bool>(nameof(StartTimer), false);
         public static string StartingSplit => GetSettingValue<string>(nameof(StartingSplit), "Act1Start");
         public static string EndingSplit => GetSettingValue<string>(nameof(EndingSplit), "EndingSplit");
         public static bool PauseOnFileSelect => GetSettingValue<bool>(nameof(PauseOnFileSelect), true);
@@ -95,7 +90,6 @@ DisableCameraShake = false
         public static bool IsCameraZoom => CameraZoom > 0f && Math.Abs(CameraZoom - 1f) > 0.001;
         public static float StartingGameTime => GetSettingValue<float>(nameof(StartingGameTime));
         public static bool DisableFFDuringLoads => GetSettingValue(nameof(DisableFFDuringLoads), false);
-        public static bool SelfDamage => GetSettingValue(nameof(SelfDamage), false);
         public static bool InfiniteSilk => GetSettingValue(nameof(InfiniteSilk), false);
 
         public static string GetHitboxColorValue(HitboxInfo.HitboxType hitboxType) {

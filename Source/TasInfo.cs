@@ -74,6 +74,7 @@ namespace Assembly_CSharp.TasInfo.mm.Source {
             RngInfo.OnPreRender(infoBuilder);
             RandomInjection.OnPreRender();
             CommandRunner.OnPreRender();
+            Cheats.OnPreRender(gameManager);
 
             // At this point the TasInfo string should have been constructed - now we have the patch_GameManager write out the addr to the special page for the lua script.
             patch_GameManager.WriteTasInfoAddr();

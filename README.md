@@ -86,9 +86,6 @@ and various enemy sensor boxes.  This can slow down libTAS performance in scenes
 of hitboxes, so it's recommended to disable this when encoding or catching up.
 * `PositionPrecision`: The number of decimal places to display for position.
 * `VelocityPrecision`: The number of decimal places to display for velocity.
-* `PauseTimer`: While true, this explicitly pauses the loadless timer.  This can be useful when doing spliced TASes.
-where you need to start the timer at a specific point in time in the encoding.
-* `StartTimer`: When true, this explicitly starts the loadless timer, ignoring the value of StartingSplit.
 * `StartingSplit`: The split that starts the timer. Supported options are Act1Start and StartNewGame.
 * `EndingSplit`: The split that ends the timer. Supported options are MossMotherTrans, Spool1, Mask1,
 MagnetiteBrooch, Widow, SlabKeyHeretic, Mask4, Act2Started, BlastedStepsStation, PutrifiedDuctsStation,
@@ -103,11 +100,18 @@ when doing inventory drops or aquiring far more horizontal momentum than the gam
 a way to more easily see what's happening.
 * `DisableCameraShake`: Whether to disable camera shake.  This improves the TASing experience and possibly
 the viewing experience of the final encoded video if you don't want the shake.
- `DisableFFDuringLoads`: Whether to disable fast forward during loads. This can help improve sync stability, particularly on patch 1432.  Take
+* `DisableFFDuringLoads`: Whether to disable fast forward during loads. This can help improve sync stability, particularly on patch 1432.  Take
 care when setting savestates near to loads while using this feature, as a savestate inside a non-FF zone might
 preempt the fast forward protection, especially if immediately adjacent to the actual scene change.
-`SelfDamage`: When true, will attempt self damage of one health on the current frame.
-`InfiniteSilk`: Ibid.
+* `InfiniteSilk`: Works the same as debug mod. Useful for skip testing.
+
+## Custom Inputs
+
+* `=`: See [RNG Synchronization](#rng-synchronization).
+* `0`: Pauses the loadless timer.
+* `9`: Starts the loadless timer, ignoring the value of StartingSplit.
+* `8`: Attempt 1 self damage on the current frame.
+* `7`: Spawn a pogoable enemy below Hornet.
 
 ## Custom Info Text
 
