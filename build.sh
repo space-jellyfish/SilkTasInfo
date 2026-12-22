@@ -10,3 +10,5 @@ dotnet build Assembly-CSharp.TasInfo.mm.csproj -c v28891
 dotnet build Assembly-CSharp.TasInfo.mm.csproj -c v29242
 
 dotnet build Assembly-CSharp.TasInfo.mm.csproj -c v30000
+
+dotnet build Assembly-CSharp.TasInfo.mm.csproj -c v33339
